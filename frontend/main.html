@@ -6,5 +6,16 @@
 </head>
 <body>
     <p>bmi calculator yes</p>
+    <form action="/calculate-bmi" method="POST">
+
+        <label>Weight (kg)</label>
+        <input type="number" name="weight" step="any" required>
+
+        <label>Height (m)</label>
+        <input type="number" name="height" step="any" required>
+
+        <button type="submit">Calculate BMI</button>
+
+    </form>
 </body>
 </html>
