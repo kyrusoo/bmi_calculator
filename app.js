@@ -3,6 +3,9 @@ const app = express();
 const PORT = 3000;
 const path = require('path');
 
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static('frontend'));
+
 app.listen(PORT, ()=> {
     console.log("server zapustilsya localhost:3000");
 });
@@ -10,4 +13,11 @@ app.get('/', (req, res) => {
     res.sendFile(
     path.join(__dirname, 'frontend', 'main.html')
     );
+});
+
+app.post('/calculate-bmi', (req, res) => {
+    const weight = Number(req.body.weight);
+    const height = Number(req.body.height);
+    const bmi = weight / (height ** 2);
+    res.send(`Weight: ${weight}, Height: ${height}. BMI is: ${bmi}`);
 });
