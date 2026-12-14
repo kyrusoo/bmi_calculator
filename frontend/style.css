@@ -1,2 +1,37 @@
 
-/* potom napishu */
+body {
+    max-width: 400px;
+    margin: 40px auto;
+    padding: 0 16px;
+    font-family: Arial, sans-serif;
+    background: #a9a7a7;
+}
+
+form {
+    display: grid;
+    gap: 12px;
+}
+
+input, button {
+    padding: 10px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    font: inherit;
+}
+
+button {
+    background: #a024c5;
+    color: white;
+    cursor: pointer;
+}
+
+.result {
+    padding: 16px;
+    border-radius: 4px;
+    color: #222;
+}
+
+.underweight { background: gray; }
+.normal-weight { background: green; }
+.overweight { background: yellow; }
+.obese { background: red; }
