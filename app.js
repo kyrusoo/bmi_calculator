@@ -19,5 +19,15 @@ app.post('/calculate-bmi', (req, res) => {
     const weight = Number(req.body.weight);
     const height = Number(req.body.height);
     const bmi = weight / (height ** 2);
-    res.send(`Weight: ${weight}, Height: ${height}. BMI is: ${bmi}`);
+    let verdict;
+    if (bmi < 18.5) {
+        verdict = "Underweight";
+    } else if (bmi < 25) {
+        verdict = "Normal weight";
+    } else if (bmi < 30) {
+        verdict = "Overweight";
+    } else {
+        verdict = "Obese";
+    }
+    res.send(`Weight: ${weight}, Height: ${height}. BMI is: ${bmi}. Verdict: ${verdict}`);
 });
